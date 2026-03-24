@@ -5,13 +5,15 @@ using ll = long long;
 
 void check(string &numa, string &numb){
     int n = numa.size();
-    for(int i = 0; i<n; i++){
-        if(numa[i]<numb[i]){
+    for(int i = 2; i<n; i++){
+        if((numa[i] - '0') <(numb[i] - '0')){
             string temp = numa;
             numa = numb;
             numb = temp;
             cout<<"-";
             break;
+        }else if((numa[i] - '0') > (numb[i] - '0')){
+            return ;
         }
     }
     
@@ -19,42 +21,44 @@ void check(string &numa, string &numb){
 void test()
 {
     string numa,numb;
-    getline(cin,numa);
-    getline(cin,numb);
-    //cout<<numa.size()<<" "<<numb.size()<<endl;
-    if(numa.size()>numb.size()){
-        for(int i = numb.size(); i<numa.size(); i++){
-            numb += "0";
-        }
-    }else if(numb.size()>numa.size()){
-        for(int i = numa.size(); i<numb.size(); i++){
-            numa += "0";
-        }
-    }
+    cin>>numa>>numb;
+    while(numa.size() < numb.size()) numa+="0";
+    while(numa.size() > numb.size()) numb+="0";
     
     // cout<<numa<<" "<<numb<<endl;
     check(numa,numb);
     stack<int>num;
-    cout<<numa<<" "<<numb<<"\n";
+    // cout<<numa<<"\n"<<numb<<"\n";
     int n = numa.size();
     for(int i = n - 1; i>1; i--){
         if(numa[i] >= numb[i]){
             int tea = numa[i]-'0';
-            int teb = numa[i]-'0';
+            int teb = numb[i]-'0';
             num.push(tea-teb);
             //cout<<num.top();
         }else{
             int tea = numa[i]-'0';
             int teb = numb[i]-'0';
-            teb = 10 - teb;
-            num.push(teb + tea);
-            numa[i-1]=(((numa[i-1] - '0')-1 )+ '0');
+            num.push(tea + 10 - teb);
+            numa[i-1] = (((numa[i-1] - '0') - 1) + '0');
+            
         }
     }
     cout<<"0.";
-    for(int i = 0; i<n-2; i++){
-        cout<<num.top();
+    int cnt = 0;
+    vector<int>ans;
+    int n1 = num.size();
+    for(int i = 0; i<n1; i++){
+        ans.push_back(num.top());
         num.pop();
+    }
+    int idx = ans.size() - 1;
+    while(ans[idx] == 0){
+        idx -- ;
+    }
+    for(int i = 0; i<=idx; i++){
+        cout<<ans[i];
+        
     }
 }
 
