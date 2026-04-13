@@ -52,6 +52,35 @@ bool ListDelect(LinkList &L, int i){
 
 }
 
+//求表长
+int Length(LinkList L){
+    int len = 0;
+    LNode *p = L;
+    while(p->next!=NULL){
+        len++;
+        p=p->next;
+    }
+    return len;
+}
+
+//按序号查找结点
+LNode *GetElem(LinkList L, int i){
+    LNode *p = L;
+    while(p!=NULL && i--){
+        p = p->next;
+    }
+    return p;
+}
+
+//按值查找
+LNode *LocateElem(LinkList L, ElemType e){
+    LNode *p = L;
+    while(p!=NULL && p->data != e){
+        p = p->next;
+    }
+    return p;
+}
+
 //打印单链表
 void PrinfLNode(LinkList &L){
     LNode *L1 = L;
@@ -74,11 +103,17 @@ void test(){
         cin>>num;
         ListInsert(L,i,num);
     }
-    PrinfLNode(L);
+    // PrinfLNode(L);
+    // cout<<"length = "<<Length(L)<<"\n";
     // ListInsert(L,3,10);
     // PrinfLNode(L);
-    ListDelect(L,6);
+    //ListDelect(L,6);
     PrinfLNode(L);
+    cout<<"length = "<<Length(L)<<"\n";
+    LNode *p = GetElem(L,3);
+    cout<<"L[3] = "<<p->data<<"\n";
+    p = LocateElem(L,2);
+    cout<<p->data<<"\n";
 }
 
 int main(){
