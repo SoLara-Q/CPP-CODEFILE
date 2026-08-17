@@ -23,7 +23,7 @@ void test(){
                 }
             }
         }
-        cout<<cnt<<endl;
+        //cout<<cnt<<endl;
         ans[cnt]++;
     }
     for(int i = 7; i >= 1; i--){
