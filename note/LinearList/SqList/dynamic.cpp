@@ -1,3 +1,4 @@
+//动态顺序表
 #include<bits/stdc++.h>
 using namespace std;
 #define InitSize 10
